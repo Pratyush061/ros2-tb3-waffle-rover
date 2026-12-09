@@ -1,0 +1,15 @@
+tb3_waffle_serial_bridge:
+  ros__parameters:
+    port: "/dev/ttyUSB0"
+    baud: 115200
+    cmd_timeout_sec: 0.5
+    wheel_radius: 0.0325
+    wheel_separation: 0.284
+
+
+# tb3_waffle_serial_bridge:
+#   ros__parameters:
+#     port: "/dev/ttyUSB0"
+#     baud: 115200
+#     cmd_timeout_sec: 0.5
+

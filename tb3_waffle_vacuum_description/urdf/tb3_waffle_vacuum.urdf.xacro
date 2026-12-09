@@ -1,0 +1,547 @@
+<?xml version="1.0"?>
+<robot name="tb3_waffle_vacuum" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="pkg" value="package://tb3_waffle_vacuum_description"/>
+  <xacro:include filename="$(find tb3_waffle_vacuum_description)/urdf/inertial_properties.xacro"/>
+  <xacro:include filename="$(find tb3_waffle_vacuum_description)/urdf/gazebo_ros_gz.xacro"/>
+
+  <!-- Materials -->
+  <material name="dark_gray"><color rgba="0.18 0.19 0.21 1.0"/></material>
+  <material name="charcoal"><color rgba="0.25 0.26 0.28 1.0"/></material>
+  <material name="acrylic_tint"><color rgba="0.78 0.84 0.88 0.65"/></material>
+  <material name="brass"><color rgba="0.78 0.63 0.28 1.0"/></material>
+  <material name="rubber_black"><color rgba="0.10 0.10 0.11 1.0"/></material>
+  <material name="silver_metal"><color rgba="0.72 0.75 0.78 1.0"/></material>
+  <material name="chrome"><color rgba="0.85 0.87 0.90 1.0"/></material>
+  <material name="accent_orange"><color rgba="0.92 0.45 0.12 1.0"/></material>
+  <material name="hepa_white"><color rgba="0.92 0.93 0.95 1.0"/></material>
+  <material name="lipo_blue"><color rgba="0.12 0.42 0.78 1.0"/></material>
+  <material name="pcb_green"><color rgba="0.11 0.48 0.22 1.0"/></material>
+  <material name="pcb_red"><color rgba="0.72 0.14 0.14 1.0"/></material>
+  <material name="pcb_black"><color rgba="0.14 0.14 0.16 1.0"/></material>
+  <material name="pcb_blue"><color rgba="0.10 0.30 0.68 1.0"/></material>
+  <material name="estop_red"><color rgba="0.85 0.12 0.12 1.0"/></material>
+
+  <!-- Ground projection root link -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Core base_link -->
+  <link name="base_link"/>
+
+  <link name="chassis_bottom_plate_link">
+    <xacro:inertial_chassis_bottom_plate/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/chassis_bottom_plate.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="dark_gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0.004 0 0.070" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.304 0.236 0.104"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="chassis_bottom_plate_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis_bottom_plate_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="chassis_middle_deck_link">
+    <xacro:inertial_chassis_middle_deck/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/chassis_middle_deck.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="acrylic_tint"/>
+    </visual>
+  </link>
+
+  <joint name="chassis_middle_deck_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis_middle_deck_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="chassis_top_plate_link">
+    <xacro:inertial_chassis_top_plate/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/chassis_top_plate.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="dark_gray"/>
+    </visual>
+  </link>
+
+  <joint name="chassis_top_plate_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis_top_plate_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="standoffs_lower_link">
+    <xacro:inertial_standoffs_lower/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/standoffs_lower.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="brass"/>
+    </visual>
+  </link>
+
+  <joint name="standoffs_lower_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="standoffs_lower_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="standoffs_upper_link">
+    <xacro:inertial_standoffs_upper/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/standoffs_upper.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="brass"/>
+    </visual>
+  </link>
+
+  <joint name="standoffs_upper_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="standoffs_upper_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="front_bumper_cliff_link">
+    <xacro:inertial_front_bumper_cliff/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/front_bumper_cliff.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="charcoal"/>
+    </visual>
+  </link>
+
+  <joint name="front_bumper_cliff_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_bumper_cliff_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wheel_left_link">
+    <xacro:inertial_wheel_left/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/wheel_left.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="rubber_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+      <geometry>
+        <cylinder radius="0.036" length="0.022"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="wheel_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_left_link"/>
+    <origin xyz="0.0000 0.1420 0.0360" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.02" friction="0.02"/>
+  </joint>
+
+  <link name="wheel_right_link">
+    <xacro:inertial_wheel_right/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/wheel_right.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="rubber_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+      <geometry>
+        <cylinder radius="0.036" length="0.022"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="wheel_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_right_link"/>
+    <origin xyz="0.0000 -0.1420 0.0360" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.02" friction="0.02"/>
+  </joint>
+
+  <link name="motor_left_link">
+    <xacro:inertial_motor_left/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/motor_left.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="silver_metal"/>
+    </visual>
+  </link>
+
+  <joint name="motor_left_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="motor_left_link"/>
+    <origin xyz="0.0000 0.0880 0.0360" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor_right_link">
+    <xacro:inertial_motor_right/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/motor_right.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="silver_metal"/>
+    </visual>
+  </link>
+
+  <joint name="motor_right_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="motor_right_link"/>
+    <origin xyz="0.0000 -0.0880 0.0360" rpy="0 0 0"/>
+  </joint>
+
+  <link name="caster_front_link">
+    <xacro:inertial_caster_front/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/caster_front.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="chrome"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.010" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.008"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_front_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_front_link"/>
+    <origin xyz="0.1200 0.0000 0.0180" rpy="0 0 0"/>
+  </joint>
+
+  <link name="caster_rear_link">
+    <xacro:inertial_caster_rear/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/caster_rear.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="chrome"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.010" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.008"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_rear_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_rear_link"/>
+    <origin xyz="-0.1200 0.0000 0.0180" rpy="0 0 0"/>
+  </joint>
+
+  <link name="side_brush_left_link">
+    <xacro:inertial_side_brush_left/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/side_brush_left.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="accent_orange"/>
+    </visual>
+  </link>
+
+  <joint name="side_brush_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="side_brush_left_link"/>
+    <origin xyz="0.0980 0.0960 0.0180" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0.05" friction="0.01"/>
+  </joint>
+
+  <link name="side_brush_right_link">
+    <xacro:inertial_side_brush_right/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/side_brush_right.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="accent_orange"/>
+    </visual>
+  </link>
+
+  <joint name="side_brush_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="side_brush_right_link"/>
+    <origin xyz="0.0980 -0.0960 0.0180" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0.05" friction="0.01"/>
+  </joint>
+
+  <link name="vacuum_nozzle_duct_link">
+    <xacro:inertial_vacuum_nozzle_duct/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/vacuum_nozzle_duct.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="charcoal"/>
+    </visual>
+  </link>
+
+  <joint name="vacuum_nozzle_duct_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="vacuum_nozzle_duct_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="dustbin_hepa_assembly_link">
+    <xacro:inertial_dustbin_hepa_assembly/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/dustbin_hepa_assembly.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="hepa_white"/>
+    </visual>
+  </link>
+
+  <joint name="dustbin_hepa_assembly_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="dustbin_hepa_assembly_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="vacuum_blower_turbine_link">
+    <xacro:inertial_vacuum_blower_turbine/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/vacuum_blower_turbine.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="silver_metal"/>
+    </visual>
+  </link>
+
+  <joint name="vacuum_blower_turbine_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="vacuum_blower_turbine_link"/>
+    <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="battery_3s_lipo_link">
+    <xacro:inertial_battery_3s_lipo/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/battery_3s_lipo.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="lipo_blue"/>
+    </visual>
+  </link>
+
+  <joint name="battery_3s_lipo_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="battery_3s_lipo_link"/>
+    <origin xyz="-0.0150 0.0000 0.0760" rpy="0 0 0"/>
+  </joint>
+
+  <link name="raspberry_pi_4b_link">
+    <xacro:inertial_raspberry_pi_4b/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/raspberry_pi_4b.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pcb_green"/>
+    </visual>
+  </link>
+
+  <joint name="raspberry_pi_4b_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="raspberry_pi_4b_link"/>
+    <origin xyz="0.0120 0.0740 0.0800" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor_driver_mdd10a_link">
+    <xacro:inertial_motor_driver_mdd10a/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/motor_driver_mdd10a.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pcb_red"/>
+    </visual>
+  </link>
+
+  <joint name="motor_driver_mdd10a_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="motor_driver_mdd10a_link"/>
+    <origin xyz="-0.0180 -0.0760 0.0800" rpy="0 0 0"/>
+  </joint>
+
+  <link name="esp32_microros_board_link">
+    <xacro:inertial_esp32_microros_board/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/esp32_microros_board.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pcb_black"/>
+    </visual>
+  </link>
+
+  <joint name="esp32_microros_board_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="esp32_microros_board_link"/>
+    <origin xyz="0.0880 -0.0560 0.0800" rpy="0 0 0"/>
+  </joint>
+
+  <link name="power_distribution_module_link">
+    <xacro:inertial_power_distribution_module/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/power_distribution_module.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="estop_red"/>
+    </visual>
+  </link>
+
+  <joint name="power_distribution_module_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="power_distribution_module_link"/>
+    <origin xyz="-0.0950 0.0680 0.0760" rpy="0 0 0"/>
+  </joint>
+
+  <link name="imu_bno085_link">
+    <xacro:inertial_imu_bno085/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/imu_bno085.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pcb_blue"/>
+    </visual>
+  </link>
+
+  <joint name="imu_bno085_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_bno085_link"/>
+    <origin xyz="0.0740 0.0000 0.0800" rpy="0 0 0"/>
+  </joint>
+
+  <link name="lidar_rplidar_a1m8_base_link">
+    <xacro:inertial_lidar_rplidar_a1m8_base/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/lidar_rplidar_a1m8_base.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="charcoal"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.008 0 0.022" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.042" length="0.044"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_rplidar_a1m8_base_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_rplidar_a1m8_base_link"/>
+    <origin xyz="0.0200 0.0000 0.1220" rpy="0 0 0"/>
+  </joint>
+
+  <link name="lidar_rplidar_a1m8_rotor_link">
+    <xacro:inertial_lidar_rplidar_a1m8_rotor/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/lidar_rplidar_a1m8_rotor.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="rubber_black"/>
+    </visual>
+  </link>
+
+  <joint name="lidar_rplidar_a1m8_rotor_joint" type="continuous">
+    <parent link="lidar_rplidar_a1m8_base_link"/>
+    <child link="lidar_rplidar_a1m8_rotor_link"/>
+    <origin xyz="0.0000 0.0000 0.0220" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0.05" friction="0.01"/>
+  </joint>
+
+  <link name="camera_realsense_d435i_link">
+    <xacro:inertial_camera_realsense_d435i/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${pkg}/meshes/visual/camera_realsense_d435i.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="silver_metal"/>
+    </visual>
+  </link>
+
+  <joint name="camera_realsense_d435i_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_realsense_d435i_link"/>
+    <origin xyz="0.1320 0.0000 0.1000" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Standard ROS 2 Sensor Frames (REP-103 / REP-105) -->
+  <link name="base_scan"/>
+  <joint name="scan_joint" type="fixed">
+    <parent link="lidar_rplidar_a1m8_base_link"/>
+    <child link="base_scan"/>
+    <origin xyz="0 0 0.031" rpy="0 0 0"/>
+  </joint>
+
+  <link name="imu_frame"/>
+  <joint name="imu_frame_joint" type="fixed">
+    <parent link="imu_bno085_link"/>
+    <child link="imu_frame"/>
+    <origin xyz="0 0 0.002" rpy="0 0 0"/>
+  </joint>
+
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_realsense_d435i_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0.013 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+</robot>

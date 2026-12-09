@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="params_file"
+       default="$(find-pkg-share tb3_waffle_serial_bridge)/config/serial_bridge.yaml"/>
+  <arg name="use_rviz" default="true"/>
+
+  <!-- 1. Robot State Publisher (loads your CAD URDF with real clock) -->
+<node pkg="robot_state_publisher" exec="robot_state_publisher"
+        name="robot_state_publisher" output="screen">
+    <param name="use_sim_time" value="false"/>
+    <param name="robot_description"
+           type="str"
+           value="$(command 'xacro $(find-pkg-share tb3_waffle_vacuum_description)/urdf/tb3_waffle_vacuum.urdf.xacro')"/>
+  </node>
+
+  <!-- 2. Temporary Joint State Publisher (until real wheel encoders are wired)
+  <node pkg="joint_state_publisher" exec="joint_state_publisher"
+        name="joint_state_publisher" output="screen"/> -->
+
+  <!-- 3. Real ESP32 USB-Serial Bridge (/cmd_vel -> /dev/ttyUSB0) -->
+  <node pkg="tb3_waffle_serial_bridge" exec="serial_bridge"
+        name="tb3_waffle_serial_bridge" output="screen">
+    <param from="$(var params_file)"/>
+  </node>
+
+  <!-- 4. Optional RViz2 -->
+  <node if="$(var use_rviz)" pkg="rviz2" exec="rviz2" name="rviz2" output="screen"/>
+</launch>

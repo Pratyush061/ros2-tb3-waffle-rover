@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Launch arguments -->
+  <arg name="world" default="empty.sdf" description="Gazebo Harmonic world file"/>
+  <arg name="use_sim_time" default="true" description="Use Gazebo simulation clock"/>
+  <arg name="use_rviz" default="true" description="Launch RViz2 alongside Gazebo"/>
+  <arg name="x" default="0.0" description="Initial X position (m)"/>
+  <arg name="y" default="0.0" description="Initial Y position (m)"/>
+  <arg name="z" default="0.05" description="Initial Z drop height (m)"/>
+  <arg name="yaw" default="0.0" description="Initial yaw angle (rad)"/>
+
+  <!-- 1. Robot State Publisher (expands tb3_waffle_vacuum.urdf.xacro) -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher" output="screen">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+    <param name="robot_description" value="$(command 'xacro $(find-pkg-share tb3_waffle_vacuum_description)/urdf/tb3_waffle_vacuum.urdf.xacro')" type="str"/>
+  </node>
+  <set_env name="GZ_SIM_RESOURCE_PATH"
+         value="$(find-pkg-share tb3_waffle_vacuum_description)/..:$(env GZ_SIM_RESOURCE_PATH '')"/>
+  <!-- 2. Gazebo Harmonic (gz-sim) -->
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args" value="-r $(var world)"/>
+  </include>
+
+  <!-- 3. Spawn Robot into Gazebo Harmonic from /robot_description -->
+  <node pkg="ros_gz_sim" exec="create" name="spawn_tb3_waffle_vacuum" output="screen"
+        args="-name tb3_waffle_vacuum -topic robot_description -x $(var x) -y $(var y) -z $(var z) -Y $(var yaw)">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+  <!-- 4. ROS 2 : Gazebo Harmonic Topic Bridge -->
+  <node pkg="ros_gz_bridge" exec="parameter_bridge" name="ros_gz_bridge" output="screen">
+    <param name="config_file" value="$(find-pkg-share tb3_waffle_vacuum_description)/config/gz_bridge.yaml"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+
+  <!-- 5. Optional RViz2 Visualization -->
+  <node if="$(var use_rviz)" pkg="rviz2" exec="rviz2" name="rviz2" output="screen">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+</launch>

@@ -1,0 +1,276 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Auto-generated exact volumetric inertial properties (signed-tetrahedron integration) -->
+  <!-- Units: kg, m, kg*m^2 | Frame: local link origin (ROS REP-103: +X fwd, +Y left, +Z up) -->
+
+  <xacro:macro name="inertial_base_link_composite">
+    <inertial>
+      <origin xyz="0.001774 0.001969 0.064325" rpy="0 0 0"/>
+      <mass value="2.872000"/>
+      <inertia ixx="1.61266676e-02" ixy="6.66976178e-04" ixz="3.48036726e-04"
+               iyy="1.92879476e-02" iyz="-2.26122087e-04"
+               izz="2.81959952e-02"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_chassis_bottom_plate">
+    <inertial>
+      <origin xyz="-0.004900 0.000031 0.020113" rpy="0 0 0"/>
+      <mass value="0.265000"/>
+      <inertia ixx="1.54408074e-03" ixy="5.88049114e-08" ixz="1.78151294e-06"
+               iyy="2.00446767e-03" iyz="9.36946671e-10"
+               izz="3.54756873e-03"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_chassis_middle_deck">
+    <inertial>
+      <origin xyz="-0.000036 -0.000078 0.074022" rpy="0 0 0"/>
+      <mass value="0.255000"/>
+      <inertia ixx="1.56084183e-03" ixy="9.18165620e-07" ixz="-2.14452111e-07"
+               iyy="1.80640553e-03" iyz="7.92299763e-08"
+               izz="3.36652365e-03"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_chassis_top_plate">
+    <inertial>
+      <origin xyz="0.001022 -0.000603 0.119175" rpy="0 0 0"/>
+      <mass value="0.215000"/>
+      <inertia ixx="1.22026892e-03" ixy="-1.33617363e-05" ixz="-5.26160640e-07"
+               iyy="1.46558559e-03" iyz="1.06996014e-07"
+               izz="2.68286404e-03"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_standoffs_lower">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.046078" rpy="0 0 0"/>
+      <mass value="0.085000"/>
+      <inertia ixx="1.05126984e-03" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="6.95799840e-04" iyz="0.00000000e+00"
+               izz="1.70814308e-03"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_standoffs_upper">
+    <inertial>
+      <origin xyz="-0.000000 0.000000 0.097947" rpy="0 0 0"/>
+      <mass value="0.065000"/>
+      <inertia ixx="6.89292929e-04" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="4.97846263e-04" iyz="0.00000000e+00"
+               izz="1.16560960e-03"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_front_bumper_cliff">
+    <inertial>
+      <origin xyz="0.134725 0.000000 0.025900" rpy="0 0 0"/>
+      <mass value="0.110000"/>
+      <inertia ixx="6.63431867e-04" ixy="0.00000000e+00" ixz="-1.11026894e-06"
+               iyy="4.80114789e-05" iyz="0.00000000e+00"
+               izz="6.95196949e-04"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_wheel_left">
+    <inertial>
+      <origin xyz="0.000000 0.000013 -0.000000" rpy="0 0 0"/>
+      <mass value="0.095000"/>
+      <inertia ixx="3.74919277e-05" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="6.93347652e-05" iyz="0.00000000e+00"
+               izz="3.74919277e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_wheel_right">
+    <inertial>
+      <origin xyz="0.000000 0.000013 -0.000000" rpy="0 0 0"/>
+      <mass value="0.095000"/>
+      <inertia ixx="3.74919277e-05" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="6.93347652e-05" iyz="0.00000000e+00"
+               izz="3.74919277e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_motor_left">
+    <inertial>
+      <origin xyz="0.000000 0.003841 -0.000559" rpy="0 0 0"/>
+      <mass value="0.215000"/>
+      <inertia ixx="9.30487556e-05" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="3.80245524e-05" iyz="1.01538028e-06"
+               izz="9.47232366e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_motor_right">
+    <inertial>
+      <origin xyz="0.000000 -0.003841 -0.000559" rpy="0 0 0"/>
+      <mass value="0.215000"/>
+      <inertia ixx="9.30487556e-05" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="3.80245524e-05" iyz="-1.01538028e-06"
+               izz="9.47232366e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_caster_front">
+    <inertial>
+      <origin xyz="0.000000 -0.000000 -0.006454" rpy="0 0 0"/>
+      <mass value="0.045000"/>
+      <inertia ixx="2.95555159e-06" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="2.12169822e-06" iyz="0.00000000e+00"
+               izz="3.42497103e-06"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_caster_rear">
+    <inertial>
+      <origin xyz="0.000000 -0.000000 -0.006454" rpy="0 0 0"/>
+      <mass value="0.045000"/>
+      <inertia ixx="2.95555159e-06" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="2.12169822e-06" iyz="0.00000000e+00"
+               izz="3.42497103e-06"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_side_brush_left">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.008381" rpy="0 0 0"/>
+      <mass value="0.035000"/>
+      <inertia ixx="5.84627210e-06" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="5.84627210e-06" iyz="0.00000000e+00"
+               izz="1.12596643e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_side_brush_right">
+    <inertial>
+      <origin xyz="0.000000 0.000000 -0.008381" rpy="0 0 0"/>
+      <mass value="0.035000"/>
+      <inertia ixx="5.84627210e-06" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="5.84627210e-06" iyz="0.00000000e+00"
+               izz="1.12596643e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_vacuum_nozzle_duct">
+    <inertial>
+      <origin xyz="0.070937 -0.000233 0.025648" rpy="0 0 0"/>
+      <mass value="0.075000"/>
+      <inertia ixx="9.25930647e-05" ixy="6.91787419e-09" ixz="4.22582364e-06"
+               iyy="2.09431784e-05" iyz="8.99291328e-08"
+               izz="8.72671508e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_dustbin_hepa_assembly">
+    <inertial>
+      <origin xyz="0.014498 -0.000000 0.045185" rpy="0 0 0"/>
+      <mass value="0.165000"/>
+      <inertia ixx="1.73643428e-04" ixy="0.00000000e+00" ixz="-1.28506349e-06"
+               iyy="1.19465361e-04" iyz="0.00000000e+00"
+               izz="2.34171593e-04"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_vacuum_blower_turbine">
+    <inertial>
+      <origin xyz="-0.075676 -0.003095 0.044243" rpy="0 0 0"/>
+      <mass value="0.210000"/>
+      <inertia ixx="1.02564431e-04" ixy="-2.38642036e-05" ixz="1.65397138e-08"
+               iyy="1.78830651e-04" iyz="-1.57859264e-07"
+               izz="2.38372321e-04"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_battery_3s_lipo">
+    <inertial>
+      <origin xyz="-0.001810 0.000017 0.013262" rpy="0 0 0"/>
+      <mass value="0.385000"/>
+      <inertia ixx="8.60350965e-05" ixy="6.89835141e-07" ixz="-1.22935769e-08"
+               iyy="6.51835209e-04" iyz="-9.93486953e-08"
+               izz="6.95596613e-04"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_raspberry_pi_4b">
+    <inertial>
+      <origin xyz="0.007112 0.000541 0.008792" rpy="0 0 0"/>
+      <mass value="0.078000"/>
+      <inertia ixx="1.76857926e-05" ixy="-7.55865738e-07" ixz="1.12663800e-06"
+               iyy="4.74663531e-05" iyz="1.76713167e-07"
+               izz="5.83064948e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_motor_driver_mdd10a">
+    <inertial>
+      <origin xyz="0.000084 -0.006252 0.005737" rpy="0 0 0"/>
+      <mass value="0.068000"/>
+      <inertia ixx="2.02465445e-05" ixy="-1.28509292e-08" ixz="-2.20435336e-08"
+               iyy="3.39616016e-05" iyz="1.75841860e-06"
+               izz="5.11473208e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_esp32_microros_board">
+    <inertial>
+      <origin xyz="0.000329 0.000000 0.005317" rpy="0 0 0"/>
+      <mass value="0.032000"/>
+      <inertia ixx="4.03521671e-06" ixy="4.59765528e-07" ixz="-6.83020231e-08"
+               iyy="7.62290410e-06" iyz="0.00000000e+00"
+               izz="1.05376300e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_power_distribution_module">
+    <inertial>
+      <origin xyz="-0.003753 0.001950 0.016974" rpy="0 0 0"/>
+      <mass value="0.115000"/>
+      <inertia ixx="4.96284768e-05" ixy="-1.88355288e-06" ixz="4.42530490e-06"
+               iyy="5.30357011e-05" iyz="-6.80811191e-06"
+               izz="4.24074868e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_imu_bno085">
+    <inertial>
+      <origin xyz="0.000000 -0.001535 0.001767" rpy="0 0 0"/>
+      <mass value="0.012000"/>
+      <inertia ixx="5.03870060e-07" ixy="0.00000000e+00" ixz="0.00000000e+00"
+               iyy="6.80720248e-07" iyz="5.21775144e-08"
+               izz="1.11109625e-06"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_lidar_rplidar_a1m8_base">
+    <inertial>
+      <origin xyz="-0.009609 0.000000 0.008130" rpy="0 0 0"/>
+      <mass value="0.125000"/>
+      <inertia ixx="2.87800420e-05" ixy="0.00000000e+00" ixz="3.54989052e-06"
+               iyy="6.37199428e-05" iyz="0.00000000e+00"
+               izz="7.99545185e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_lidar_rplidar_a1m8_rotor">
+    <inertial>
+      <origin xyz="0.000256 0.000034 0.011626" rpy="0 0 0"/>
+      <mass value="0.065000"/>
+      <inertia ixx="2.14293750e-05" ixy="-7.50782145e-08" ixz="1.04320945e-08"
+               iyy="2.19328379e-05" iyz="1.39251940e-09"
+               izz="3.83164575e-05"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="inertial_camera_realsense_d435i">
+    <inertial>
+      <origin xyz="-0.000645 0.000027 -0.001728" rpy="0 0 0"/>
+      <mass value="0.092000"/>
+      <inertia ixx="5.88014734e-05" ixy="-3.61489684e-08" ixz="-2.18356285e-06"
+               iyy="1.37309732e-05" iyz="-4.32411796e-09"
+               izz="5.87411188e-05"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>

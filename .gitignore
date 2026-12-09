@@ -1,0 +1,15 @@
+# ROS 2 / Colcon
+build/
+install/
+log/
+*.pyc
+__pycache__/
+*.egg-info/
+
+# PlatformIO / ESP32
+.pio/
+.vscode/
+
+# OS
+.DS_Store
+*~

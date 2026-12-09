@@ -1,0 +1,7 @@
+tb3_waffle_wifi_bridge:
+  ros__parameters:
+    esp32_ip: "192.168.4.1"
+    esp32_port: 8888
+    cmd_timeout_sec: 0.5
+    wheel_radius: 0.0325
+    wheel_separation: 0.224
