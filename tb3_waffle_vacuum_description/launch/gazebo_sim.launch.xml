@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <launch>
   <!-- Launch arguments -->
-  <arg name="world" default="empty.sdf" description="Gazebo Harmonic world file"/>
+  <arg name="world" default="$(find-pkg-share tb3_waffle_vacuum_description)/worlds/room.sdf" description="Gazebo Harmonic world file"/>
   <arg name="use_sim_time" default="true" description="Use Gazebo simulation clock"/>
   <arg name="use_rviz" default="true" description="Launch RViz2 alongside Gazebo"/>
   <arg name="x" default="0.0" description="Initial X position (m)"/>
